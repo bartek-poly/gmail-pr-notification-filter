@@ -1,0 +1,27 @@
+{
+  "name": "gh-email-filter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail --format pretty",
+    "typecheck": "tsc --noEmit",
+    "cf-typegen": "wrangler types",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "mimetext": "^3.0.28",
+    "postal-mime": "^2.7.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260621.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.103.0"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.dev.vars
+.wrangler/
+dist/
+*.log
+
+# Your local config with personal values — copy from wrangler.jsonc.example
+wrangler.jsonc

@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gh-email-filter",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    // Your GitHub login (matches the X-GitHub-Recipient header on the emails).
+    "GH_LOGIN": "your-github-login",
+    // Where kept emails are forwarded. MUST be a verified Cloudflare Email
+    // Routing destination, and is the only address allowed to mute/unmute.
+    "OWNER_EMAIL": "you@example.com"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PR_FLAGS",
+      // Run: pnpm wrangler kv namespace create PR_FLAGS  → paste the printed id here.
+      "id": "REPLACE_WITH_KV_NAMESPACE_ID"
+    }
+  ],
+  // Lets the Worker send mute/unmute confirmations to your (verified) inbox.
+  "send_email": [
+    {
+      "name": "SEB",
+      "destination_address": "you@example.com"
+    }
+  ]
+}

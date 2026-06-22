@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local `wrangler dev`. In production this is a secret:
+#   pnpm wrangler secret put GITHUB_TOKEN
+#
+# Fine-grained PAT, read-only:
+#   Resource owner: the org/account you filter (NOT your personal account, for org repos)
+#   Repository access: the repos you're notified about (or all)
+#   Permissions: Pull requests → Read, Issues → Read, Checks → Read
+GITHUB_TOKEN=github_pat_xxx
